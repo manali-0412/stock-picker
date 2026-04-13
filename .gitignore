@@ -1,0 +1,26 @@
+# Secrets
+.env
+*.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+venv/
+.venv/
+*.egg-info/
+dist/
+
+# Node (if applicable)
+node_modules/
+.next/
+build/
+
+# IDE files
+.vscode/
+.idea/
+*.DS_Store
+
+# Data files (if sensitive)
+data/raw/
+*.csv        # Remove this if CSVs are part of your project

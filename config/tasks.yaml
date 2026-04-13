@@ -1,0 +1,35 @@
+find_trending_companies:
+  description: >-
+    Search latest Indian financial news and identify exactly 3 trending companies in the {sector}
+    sector listed on NSE or BSE. For each provide: name, NSE/BSE ticker, and one sentence on why
+    it is trending. Be brief.
+  expected_output: >-
+    A JSON list of 3 Indian {sector} companies with name, ticker, and trending reason.
+  agent: trending_company_finder
+  output_file: output/trending_companies.json
+
+research_trending_companies:
+  description: >-
+    For each of the 3 trending Indian companies, write a brief research note (max 150 words each)
+    covering: NSE/BSE ticker, approximate market cap in INR crores, P/E ratio, recent revenue growth,
+    main investment case, and top risk. Total response must stay under 500 words.
+  expected_output: >-
+    A concise research note for each of the 3 Indian companies with ticker, financials, investment case, and risk.
+  agent: financial_researcher
+  context:
+    - find_trending_companies
+  output_file: output/research_report.json
+
+pick_best_company:
+  description: >-
+    From the 3 researched Indian stocks, pick the single best one for investment.
+    First, send a push notification with the ticker and a one-sentence rationale.
+    Then write a concise report (max 400 words total) structured as:
+    1. SELECTED: <Ticker> — reason chosen (3-4 sentences)
+    2. NOT SELECTED: <Ticker> — one sentence each on why not chosen
+  expected_output: >-
+    A short report naming the best Indian NSE/BSE stock with rationale, and brief rejections of the others.
+  agent: stock_picker
+  context:
+    - research_trending_companies
+  output_file: output/decision.md
